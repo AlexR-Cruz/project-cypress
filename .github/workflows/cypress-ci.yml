@@ -37,3 +37,13 @@ jobs:
 
       - name: Executar Testes Cypress
         uses: cypress-io/github-action@v6
+        env:
+          CYPRESS_DB_URL: postgresql://qa_user:qa_passwordAa123@localhost:5432/qa_database
+
+      - name: Salvar screenshots em caso de falha
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore
